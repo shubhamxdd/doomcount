@@ -1,12 +1,20 @@
 # DoomCount progress
 
-**Current stage** — Planning complete. V0 device prototype has not started.
+**Current stage** — V0 step 01. The Android Expo foundation is implemented on chore/expo-foundation.
 
-**Next step** — Create the project setup branch, scaffold an Expo development build and verify it on one physical Android phone. Follow [the checklist](todo.md) and [product requirements](PRD.md).
+**Next step** — Follow [the phone test](README.md#launch-on-a-phone) and record the device, Android version and result here. Then move to the Kotlin tracking module in [todo.md](todo.md).
 
-**Open dependencies** — No Git remote is configured yet. Local development can proceed. Publishing a branch and opening the first PR require a repository host and remote. Android detection accuracy, overlay behavior and Play distribution remain unverified.
+**Open dependencies** — Physical launch is deferred until a phone is available. Detection accuracy, overlay behavior and Play distribution remain unverified.
 
 ## Completed milestones
+
+### Expo foundation
+
+- Connected [origin](https://github.com/shubhamxdd/doomcount) and published the initial planning commit to main.
+- Added an Android-only Expo SDK 58 development client, Router home screen, strict TypeScript, npm lockfile, lint and formatting checks, setup instructions and GitHub Actions workflow.
+- Verified dependency compatibility, TypeScript, ESLint, Prettier, Android prebuild and production JS export locally. Native compilation and launch are separate checks.
+- No tracking logic or user data collection is present.
+
 
 ### Repository and product planning
 
@@ -15,7 +23,7 @@
 - Selected Expo development builds with a native Kotlin tracker. Documented the proposed storage, sync, social features and privacy boundaries.
 - Defined the V0 physical-device test plan for Android 15, 16 and 17 and separated later features from launch requirements.
 
-**Verification** — Documentation only. No app, test suite, device measurements or release artifacts exist yet.
+**Verification at planning stage** — Documentation only.
 
 ## Decision record
 
