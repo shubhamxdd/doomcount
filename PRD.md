@@ -139,7 +139,7 @@ Future challenges include daily caps, no late-night reels and percentage reducti
 | Client data | TanStack Query and Expo Notifications where supported |
 | Collectibles | Evaluate React Three Fiber, Expo GL and optimized GLB assets after V1 |
 
-Expo Go cannot load the custom tracking module. Prototype an Android AccessibilityService scoped to Instagram and inspect whether structural events distinguish viewer entry, settled item changes and exit. Scroll events alone are insufficient. Keep detector logic separate by platform so an Instagram change cannot corrupt other counts.
+Compile Android binaries on EAS cloud. Use a development APK with Metro for device tests. Expo Go cannot load the custom tracking module. Prototype an Android AccessibilityService scoped to Instagram and inspect whether structural events distinguish viewer entry, settled item changes and exit. Scroll events alone are insufficient. Keep detector logic separate by platform so an Instagram change cannot corrupt other counts.
 
 **On device** keep transient detection state, aggregate viewer durations, session summaries, coverage intervals and local preferences. Never record screenshots, captions, messages, reel URLs, creator identities, raw accessibility event payloads or screen contents in logs, analytics or storage.
 

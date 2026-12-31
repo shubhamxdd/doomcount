@@ -22,6 +22,7 @@
 
 ## Engineering and privacy
 
+- Build Android binaries only on EAS cloud. Do not run local Gradle builds, expo run:android or EAS local builds. Use Metro for phone testing and CI for production JS exports. Reuse compatible APKs to conserve build quota.
 - Use Expo development builds, strict TypeScript and Kotlin for Android tracking. Keep timing, persistence and detection independent of the React Native UI lifecycle. Isolate platform-specific detectors from shared counting rules.
 - Keep changes small and testable. Prefer existing project tools and dependencies. Commit the dependency lockfile. Document new setup steps, permissions and database migrations.
 - Request the minimum permissions needed. Handle denial, revocation, offline operation and process restarts. Reminders must be dismissible and never block scrolling.

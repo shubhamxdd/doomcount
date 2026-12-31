@@ -12,9 +12,9 @@
 
 - Connected [origin](https://github.com/shubhamxdd/doomcount) and published the initial planning commit to main.
 - Added an Android-only Expo SDK 58 development client, Router home screen, strict TypeScript, npm lockfile, lint and formatting checks, setup instructions and GitHub Actions workflow.
-- Verified dependency compatibility, TypeScript, ESLint, Prettier, Android prebuild and production JS export locally. Native compilation and launch are separate checks.
+- Verified dependency compatibility, TypeScript, ESLint, Prettier, Android prebuild and production JS export locally. The initial GitHub Actions check passed. Local Gradle compilation was stopped at the owner’s request.
+- Linked @dedlmao40/doomcount and submitted the [development APK](https://expo.dev/accounts/dedlmao40/projects/doomcount/builds/c6a60207-b93d-459f-875e-3e8a1a0b33c6) to EAS. Confirm build status before installing.
 - No tracking logic or user data collection is present.
-
 
 ### Repository and product planning
 

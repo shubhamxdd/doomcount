@@ -2,6 +2,7 @@
   "expo": {
     "name": "DoomCount",
     "slug": "doomcount",
+    "owner": "dedlmao40",
     "version": "0.1.0",
     "scheme": "doomcount",
     "platforms": ["android"],
@@ -15,6 +16,18 @@
       ]
     },
     "plugins": ["expo-router", "expo-dev-client"],
-    "experiments": { "typedRoutes": true }
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c6b61a11-a3b4-48e5-9805-4719cc25f020"
+      }
+    }
   }
 }
