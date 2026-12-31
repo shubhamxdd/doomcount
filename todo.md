@@ -11,7 +11,7 @@ Work in order unless a dependency can be resolved independently. Use [AGENTS.md]
 ## V0 — Prove the tracker
 
 - [x] 01a. Configure Expo, strict TypeScript, Android development client, ignore rules, lockfile, setup guide and automated checks.
-- [ ] 01b. Verify the EAS cloud development APK completes successfully.
+- [x] 01b. Verify the EAS cloud development APK completes successfully.
 - [ ] 01c. Launch on a physical phone and verify the home screen using README.md.
 - [ ] 02. Create a local Kotlin Expo module and consent flow. Verify service status, permission denial and revocation in a minimal diagnostics screen.
 - [ ] 03. Probe Instagram viewer entry, transitions and exits from Reels, Explore and DMs. Distinguish comments, feed and chat without recording content. Document supported signals and limitations.

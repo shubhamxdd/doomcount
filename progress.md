@@ -14,6 +14,7 @@
 - Added an Android-only Expo SDK 58 development client, Router home screen, strict TypeScript, npm lockfile, lint and formatting checks, setup instructions and GitHub Actions workflow.
 - Verified dependency compatibility, TypeScript, ESLint, Prettier, Android prebuild and production JS export locally. The initial GitHub Actions check passed. Local Gradle compilation was stopped at the owner’s request.
 - Linked @dedlmao40/doomcount and submitted the [development APK](https://expo.dev/accounts/dedlmao40/projects/doomcount/builds/c6a60207-b93d-459f-875e-3e8a1a0b33c6) to EAS. The first build failed compiling Worklets 0.15.0 against Expo Modules Core. Pinned Worklets 0.13.3 and Reanimated 4.7.1 to match Expo SDK 58. Dependency tree and npm run check passed.
+- [EAS development build for 5ddea4f](https://expo.dev/accounts/dedlmao40/projects/doomcount/builds/a18b10cc-baa2-4979-a626-7e780e84d0b0) finished successfully and produced an APK. GitHub Actions passed on that commit. Phone launch remains unverified.
 - No tracking logic or user data collection is present.
 
 ### Repository and product planning
