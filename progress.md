@@ -2,7 +2,7 @@
 
 **Current stage** — V0 step 02 on feat/android-tracking. [PR #1](https://github.com/shubhamxdd/doomcount/pull/1) merged into main at 8ddf600.
 
-**Next step** — Connect the diagnostic UI and verify a new EAS development APK on a physical device. See [todo.md](todo.md).
+**Next step** — Complete the [Step 02 phone test](README.md#step-02-phone-test) with the new EAS APK. See [todo.md](todo.md).
 
 **Open dependencies** — Service behavior, detection accuracy, overlay behavior and Play distribution remain unverified.
 
@@ -11,6 +11,7 @@
 ### Android service diagnostics
 
 - Added the local Kotlin module and Android service. Expo autolinking resolves DoomTracker. The service requests no events, window access or gesture control. Only enabled and connected flags cross the bridge.
+- Added optional access disclosure, decline and settings flows with foreground status refresh. Simulated tests passed for denial, stale connection after revocation, waiting and connected states. Physical checks are pending.
 
 ### Expo foundation
 
