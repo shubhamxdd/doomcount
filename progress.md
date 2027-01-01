@@ -8,10 +8,16 @@
 
 ## Completed milestones
 
+### Instagram probe
+
+- Implemented an opt-in five-minute diagnostic run, structural viewer and comment checks, pager index changes and temporary estimated views. Metro displays an upgrade message for older clients.
+- Standalone JVM tests passed for 499/500 ms, repeats, interrupted visibility and ambiguous scrolls. No Android build submitted. The service configuration and candidate IDs still need [phone validation](README.md#step-03-phone-test). No accuracy claim yet.
+- The owner runs each necessary EAS build manually. Reuse the same development client for compatible changes.
+
 ### Android service diagnostics
 
 - Added the local Kotlin module and Android service. Expo autolinking resolves DoomTracker. The service requests no events, window access or gesture control. Only enabled and connected flags cross the bridge.
-- Added optional access disclosure, decline and settings flows with foreground status refresh. Simulated tests passed for denial, stale connection after revocation, waiting and connected states. The owner confirmed the [Step 02 phone test](README.md#step-02-phone-test) worked as expected. Phone model and Android version were not reported.
+- Added optional access disclosure, decline and settings flows with foreground status refresh. Simulated tests passed for denial, stale connection after revocation, waiting and connected states. The owner confirmed the [Step 02 phone test](https://github.com/shubhamxdd/doomcount/blob/eae250e/README.md#step-02-phone-test) worked as expected. Phone model and Android version were not reported.
 - [Step 02 EAS build](https://expo.dev/accounts/dedlmao40/projects/doomcount/builds/cdb37323-c82a-43bf-8972-bf8ef618a457) succeeded for native commit 853277d. Gradle recorded DoomTracker compilation and packaging. Load the UI from Metro on feat/android-tracking. GitHub Actions passed for 133d0e4 on [PR #2](https://github.com/shubhamxdd/doomcount/pull/2).
 
 ### Expo foundation

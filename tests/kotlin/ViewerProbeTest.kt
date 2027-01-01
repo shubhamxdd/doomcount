@@ -42,5 +42,23 @@ fun main() {
   expect("exits", 2)
   expect("ambiguous", 1)
   expect("repeats", 2)
+  // A rapid A -> B -> A sequence counts only the two settled occurrences.
+  val reverse = ViewerProbe()
+  reverse.sample(VIEWER, 0)
+  reverse.scroll(true, 10, 0)
+  reverse.sample(VIEWER, 500)
+  reverse.scroll(true, 11, 600)
+  reverse.scroll(true, 10, 1099)
+  reverse.sample(VIEWER, 1598)
+  check(reverse.stats()["qualified"] == 1)
+  reverse.sample(VIEWER, 1599)
+  check(reverse.stats()["qualified"] == 2)
+  val feed = ViewerProbe()
+  repeat(30) { i ->
+    feed.sample(OTHER, i * 1000L, 4)
+    feed.scroll(false, i, i * 1000L)
+  }
+  check(feed.stats()["qualified"] == 0)
+  check(feed.stats()["markers"] == 4)
   println("ViewerProbe checks passed")
 }
