@@ -1,8 +1,8 @@
 # DoomCount progress
 
-**Current stage** — V0 step 02 complete on feat/android-tracking. [PR #1](https://github.com/shubhamxdd/doomcount/pull/1) merged into main at 8ddf600.
+**Current stage** — V0 step 03 on feat/instagram-detector. [PR #1](https://github.com/shubhamxdd/doomcount/pull/1) merged into main at 8ddf600.
 
-**Next step** — After the owner merges PR #2, start Step 03 from updated main. See [todo.md](todo.md).
+**Next step** — Validate the Instagram probe after the owner manually builds a compatible development APK. See [todo.md](todo.md).
 
 **Open dependencies** — Cross-device behavior, detection accuracy, overlay behavior and Play distribution remain unverified.
 
@@ -26,13 +26,16 @@
 ### Repository and product planning
 
 - Initialized Git on main and documented the development workflow in [AGENTS.md](AGENTS.md).
-- Defined an Android-first Instagram MVP with guest access, a one-second view threshold, five-minute session timeout and lowest verified count winning.
+- Defined an Android-first Instagram MVP with guest access, a 500 ms view threshold, five-minute session timeout and lowest verified count winning.
 - Selected Expo development builds with a native Kotlin tracker. Documented the proposed storage, sync, social features and privacy boundaries.
 - Defined the V0 physical-device test plan for Android 15, 16 and 17 and separated later features from launch requirements.
 
 **Verification at planning stage** — Documentation only.
 
 ## Decision record
+
+- PR #2 merged at eae250e. Synthetic Kotlin tests passed for the revised threshold, duplicate events and interruptions.
+- Reels qualify after 500 ms of continuous visibility. A shorter skip still contributes to viewer time.
 
 - Validate Instagram detection before investing in the social backend. Record unsupported viewer entry points explicitly.
 - Keep reminders optional and non-blocking. Avoid collecting watched content.

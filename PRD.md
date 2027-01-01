@@ -45,8 +45,8 @@ A view measures time on a reel in a supported viewer. It cannot prove attention 
 | Situation | Expected result |
 |---|---|
 | First reel opens without a swipe | Start timing as soon as a supported reel is visible |
-| Viewer advances after 999 ms | Add no view and retain the elapsed viewer time |
-| Same reel remains visible for 1,000 ms | Add exactly one view |
+| Viewer advances after 499 ms | Add no view and retain the elapsed viewer time |
+| Same reel remains visible for 500 ms | Add exactly one view |
 | Playback loops or pauses and resumes | Keep the existing view, with no extra count |
 | Several scroll events fire during one transition | Start one candidate for the newly settled reel |
 | User watches A, then B, then A again for a second each | Count three viewing occurrences |
@@ -54,9 +54,9 @@ A view measures time on a reel in a supported viewer. It cannot prove attention 
 | User scrolls comments, a chat, a profile or ordinary feed posts | Add no views |
 | Phone locks, screen turns off or Instagram loses foreground | Stop accruing time immediately |
 
-**Counting.** Require one continuous second of qualifying visibility. Discard an unfinished candidate when the user leaves. Preserve an already counted item across temporary interruptions when continuity is observable. Never infer a new reel from a swipe alone. If the detector loses certainty, flag the gap instead of manufacturing views.
+**Counting.** Require 500 continuous milliseconds of qualifying visibility. Discard an unfinished candidate when the user leaves. Preserve an already counted item across temporary interruptions when continuity is observable. Never infer a new reel from a swipe alone. If the detector loses certainty, flag the gap instead of manufacturing views.
 
-**Time.** Count active viewer time independently of the one-second threshold, including rapid skips. Exclude periods when another surface covers the viewer. For V0, include pauses while the reel remains visible. Label the metric “Time in Reels” because exact playback state may be unavailable.
+**Time.** Count active viewer time independently of the 500 ms threshold, including rapid skips. Exclude periods when another surface covers the viewer. For V0, include pauses while the reel remains visible. Label the metric “Time in Reels” because exact playback state may be unavailable.
 
 **Sessions.** Start a session at the first qualifying view and include preceding rapid skips from that visit in its duration. If no view qualifies, retain the viewer time in daily totals. Stop the timer on exit. Resume the session if the user returns before five minutes of inactivity. At five minutes, close it at the last active instant. Never include the inactive gap.
 
@@ -155,7 +155,7 @@ Implementation references include [Expo native code](https://docs.expo.dev/workf
 
 Test physical devices running Android 15, 16 and 17. Record device model, OS build, Instagram version, entry surface, manual counts, observed counts, missed views, false positives and timer error. Use scripted test actions and aggregate diagnostics only.
 
-1. Run the measurement table on each device. Test the one-second boundary with a simulated clock in unit tests.
+1. Run the measurement table on each device. Test the 500 ms boundary with a simulated clock in unit tests.
 2. Manually tally at least 100 qualifying views per device across the Reels tab, Explore and DM entry. Mix fast swipes, loops, reverse swipes and pauses. Report each surface separately.
 3. Exercise comments, chat, ordinary feed scrolling, lock, app switching, background process loss, reboot, service revocation, offline use and restoration.
 4. Verify five-minute session boundaries, midnight rollover, duplicate events, stale signals, battery impact and pill dismissal without touch interference.
