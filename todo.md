@@ -6,11 +6,13 @@ Work in order unless a dependency can be resolved independently. Use [AGENTS.md]
 
 - [x] Initialize Git and capture product requirements.
 - [x] Document the contribution workflow, progress log and development checklist.
-- [ ] Configure a Git remote and verify PR access before publishing the first feature branch.
+- [x] Configure a Git remote and verify PR access before publishing the first feature branch.
 
 ## V0 — Prove the tracker
 
-- [ ] 01. On chore/expo-foundation, set up Expo, strict TypeScript, Android development builds, ignore rules, lockfile, setup guide and automated checks. Launch on a physical phone.
+- [x] 01a. Configure Expo, strict TypeScript, Android development client, ignore rules, lockfile, setup guide and automated checks.
+- [x] 01b. Verify the EAS cloud development APK completes successfully.
+- [ ] 01c. Launch on a physical phone and verify the home screen using README.md.
 - [ ] 02. Create a local Kotlin Expo module and consent flow. Verify service status, permission denial and revocation in a minimal diagnostics screen.
 - [ ] 03. Probe Instagram viewer entry, transitions and exits from Reels, Explore and DMs. Distinguish comments, feed and chat without recording content. Document supported signals and limitations.
 - [ ] 04. Implement and unit-test the native counter and session timer with a fake clock. Cover 999/1,000 ms, duplicates, loops, rapid skips, interruptions, five-minute gaps and midnight.
