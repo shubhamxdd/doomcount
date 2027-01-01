@@ -1,12 +1,16 @@
 # DoomCount progress
 
-**Current stage** — V0 step 01. The Android Expo foundation is implemented on chore/expo-foundation.
+**Current stage** — V0 step 02 on feat/android-tracking. [PR #1](https://github.com/shubhamxdd/doomcount/pull/1) merged into main at 8ddf600.
 
-**Next step** — Follow [the phone test](README.md#launch-on-a-phone) and record the device, Android version and result here. Then move to the Kotlin tracking module in [todo.md](todo.md).
+**Next step** — Connect the diagnostic UI and verify a new EAS development APK on a physical device. See [todo.md](todo.md).
 
-**Open dependencies** — Physical launch is deferred until a phone is available. Detection accuracy, overlay behavior and Play distribution remain unverified.
+**Open dependencies** — Service behavior, detection accuracy, overlay behavior and Play distribution remain unverified.
 
 ## Completed milestones
+
+### Android service diagnostics
+
+- Added the local Kotlin module and Android service. Expo autolinking resolves DoomTracker. The service requests no events, window access or gesture control. Only enabled and connected flags cross the bridge.
 
 ### Expo foundation
 
@@ -14,7 +18,7 @@
 - Added an Android-only Expo SDK 58 development client, Router home screen, strict TypeScript, npm lockfile, lint and formatting checks, setup instructions and GitHub Actions workflow.
 - Verified dependency compatibility, TypeScript, ESLint, Prettier, Android prebuild and production JS export locally. The initial GitHub Actions check passed. Local Gradle compilation was stopped at the owner’s request.
 - Linked @dedlmao40/doomcount and submitted the [development APK](https://expo.dev/accounts/dedlmao40/projects/doomcount/builds/c6a60207-b93d-459f-875e-3e8a1a0b33c6) to EAS. The first build failed compiling Worklets 0.15.0 against Expo Modules Core. Pinned Worklets 0.13.3 and Reanimated 4.7.1 to match Expo SDK 58. Dependency tree and npm run check passed.
-- [EAS development build for 5ddea4f](https://expo.dev/accounts/dedlmao40/projects/doomcount/builds/a18b10cc-baa2-4979-a626-7e780e84d0b0) finished successfully and produced an APK. GitHub Actions passed on that commit. Phone launch remains unverified.
+- [EAS development build for 5ddea4f](https://expo.dev/accounts/dedlmao40/projects/doomcount/builds/a18b10cc-baa2-4979-a626-7e780e84d0b0) finished successfully and produced an APK. GitHub Actions passed on that commit. The owner confirmed the expected home screen on a physical phone. Model and OS version were not reported.
 - No tracking logic or user data collection is present.
 
 ### Repository and product planning
