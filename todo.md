@@ -12,8 +12,10 @@ Work in order unless a dependency can be resolved independently. Use [AGENTS.md]
 
 - [x] 01a. Configure Expo, strict TypeScript, Android development client, ignore rules, lockfile, setup guide and automated checks.
 - [x] 01b. Verify the EAS cloud development APK completes successfully.
-- [ ] 01c. Launch on a physical phone and verify the home screen using README.md.
-- [ ] 02. Create a local Kotlin Expo module and consent flow. Verify service status, permission denial and revocation in a minimal diagnostics screen.
+- [x] 01c. Launch on a physical phone and verify the home screen using README.md.
+- [x] 02a. Add a local Kotlin Expo module and verify Android autolinking.
+- [x] 02b. Add consent and connection diagnostics and verify the EAS development build.
+- [x] 02c. Test decline, grant, service status and revocation on a physical phone.
 - [ ] 03. Probe Instagram viewer entry, transitions and exits from Reels, Explore and DMs. Distinguish comments, feed and chat without recording content. Document supported signals and limitations.
 - [ ] 04. Implement and unit-test the native counter and session timer with a fake clock. Cover 999/1,000 ms, duplicates, loops, rapid skips, interruptions, five-minute gaps and midnight.
 - [ ] 05. Persist local aggregates, sessions and coverage in SQLite. Verify offline recovery, process death, reboot and gaps without double counting.

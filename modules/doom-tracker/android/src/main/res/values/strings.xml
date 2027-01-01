@@ -1,0 +1,4 @@
+<resources>
+  <string name="doom_service_name">DoomCount</string>
+  <string name="doom_service_description">Tests whether Android can connect to DoomCount. This version does not read screen content or count reels. You can turn it off here at any time.</string>
+</resources>
