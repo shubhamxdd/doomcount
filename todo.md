@@ -15,7 +15,7 @@ Work in order unless a dependency can be resolved independently. Use [AGENTS.md]
 - [x] 01c. Launch on a physical phone and verify the home screen using README.md.
 - [x] 02a. Add a local Kotlin Expo module and verify Android autolinking.
 - [x] 02b. Add consent and connection diagnostics and verify the EAS development build.
-- [ ] 02c. Test decline, grant, service status and revocation on a physical phone.
+- [x] 02c. Test decline, grant, service status and revocation on a physical phone.
 - [ ] 03. Probe Instagram viewer entry, transitions and exits from Reels, Explore and DMs. Distinguish comments, feed and chat without recording content. Document supported signals and limitations.
 - [ ] 04. Implement and unit-test the native counter and session timer with a fake clock. Cover 999/1,000 ms, duplicates, loops, rapid skips, interruptions, five-minute gaps and midnight.
 - [ ] 05. Persist local aggregates, sessions and coverage in SQLite. Verify offline recovery, process death, reboot and gaps without double counting.

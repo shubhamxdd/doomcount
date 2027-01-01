@@ -1,18 +1,18 @@
 # DoomCount progress
 
-**Current stage** — V0 step 02 on feat/android-tracking. [PR #1](https://github.com/shubhamxdd/doomcount/pull/1) merged into main at 8ddf600.
+**Current stage** — V0 step 02 complete on feat/android-tracking. [PR #1](https://github.com/shubhamxdd/doomcount/pull/1) merged into main at 8ddf600.
 
-**Next step** — Complete the [Step 02 phone test](README.md#step-02-phone-test) with the new EAS APK. See [todo.md](todo.md).
+**Next step** — After the owner merges PR #2, start Step 03 from updated main. See [todo.md](todo.md).
 
-**Open dependencies** — Service behavior, detection accuracy, overlay behavior and Play distribution remain unverified.
+**Open dependencies** — Cross-device behavior, detection accuracy, overlay behavior and Play distribution remain unverified.
 
 ## Completed milestones
 
 ### Android service diagnostics
 
 - Added the local Kotlin module and Android service. Expo autolinking resolves DoomTracker. The service requests no events, window access or gesture control. Only enabled and connected flags cross the bridge.
-- Added optional access disclosure, decline and settings flows with foreground status refresh. Simulated tests passed for denial, stale connection after revocation, waiting and connected states. Physical checks are pending.
-- [Step 02 EAS build](https://expo.dev/accounts/dedlmao40/projects/doomcount/builds/cdb37323-c82a-43bf-8972-bf8ef618a457) succeeded for native commit 853277d. Gradle recorded DoomTracker compilation and packaging. Load the UI from Metro on feat/android-tracking. GitHub Actions passed for 133d0e4 on [draft PR #2](https://github.com/shubhamxdd/doomcount/pull/2).
+- Added optional access disclosure, decline and settings flows with foreground status refresh. Simulated tests passed for denial, stale connection after revocation, waiting and connected states. The owner confirmed the [Step 02 phone test](README.md#step-02-phone-test) worked as expected. Phone model and Android version were not reported.
+- [Step 02 EAS build](https://expo.dev/accounts/dedlmao40/projects/doomcount/builds/cdb37323-c82a-43bf-8972-bf8ef618a457) succeeded for native commit 853277d. Gradle recorded DoomTracker compilation and packaging. Load the UI from Metro on feat/android-tracking. GitHub Actions passed for 133d0e4 on [PR #2](https://github.com/shubhamxdd/doomcount/pull/2).
 
 ### Expo foundation
 

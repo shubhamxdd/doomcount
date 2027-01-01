@@ -27,7 +27,7 @@ Start with the DoomCount service off. Leave other accessibility services unchang
 
 ## Cloud builds
 
-Reuse the installed client for JavaScript changes. After native dependency, permission or plugin changes, use EAS CLI 27.4.1 or newer with access to @dedlmao40/doomcount. Check `eas whoami` before running `npm run android` to submit a new cloud development APK. This uses build quota. Signing credentials stay on EAS.
+Reuse the installed client with Metro whenever possible. Only submit a build when necessary and with explicit owner approval for that specific build, including retries. For an approved build, use EAS CLI 27.4.1 or newer with access to @dedlmao40/doomcount. Check `eas whoami` before running `npm run android` to submit a new cloud development APK. This uses build quota. Signing credentials stay on EAS.
 
 The development package ID is `com.doomcount.app`. Confirm it before store registration. Keep native code in local Expo modules or config plugins. The root android directory is ignored and generated in the cloud.
 
