@@ -3,12 +3,17 @@ package expo.modules.doomtracker
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.ComponentName
 import android.view.accessibility.AccessibilityManager
+import expo.modules.kotlin.functions.Queues
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
 class DoomTrackerModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("DoomTracker")
+
+    AsyncFunction("controlProbe") { action: String ->
+      DoomAccessibilityService.command(action)
+    }.runOnQueue(Queues.MAIN)
 
     AsyncFunction("getStatus") {
       val context = checkNotNull(appContext.reactContext)
@@ -20,8 +25,9 @@ class DoomTrackerModule : Module() {
 
       mapOf(
         "enabled" to enabled,
+        "probe" to DoomAccessibilityService.snapshot(),
         "connected" to (enabled && DoomAccessibilityService.connected)
       )
-    }
+    }.runOnQueue(Queues.MAIN)
   }
 }

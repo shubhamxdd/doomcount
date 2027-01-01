@@ -1,8 +1,8 @@
-<!-- Connection diagnostics only. No event types requested in this version. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
   android:description="@string/doom_service_description"
   android:packageNames="com.instagram.android"
   android:accessibilityFeedbackType="feedbackGeneric"
-  android:canRetrieveWindowContent="false"
+  android:canRetrieveWindowContent="true"
+  android:accessibilityFlags="flagReportViewIds"
   android:canPerformGestures="false"
   android:isAccessibilityTool="false" />

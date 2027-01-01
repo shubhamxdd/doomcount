@@ -47,7 +47,7 @@ async function openSettings() {
 }
 
 export default function HomeScreen() {
-  const status = useServiceStatus();
+  const { status, probe, control, busy } = useServiceStatus();
   const [declined, setDeclined] = useState(false);
   const [heading, detail] = messages[status];
   const enabled = status === "connected" || status === "waiting";
@@ -56,7 +56,7 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.label}>DOOMCOUNT / V0</Text>
         <Text accessibilityRole="header" style={styles.heading}>
-          Service check
+          Reels lab
         </Text>
         <View
           style={[styles.panel, status === "connected" && styles.connected]}
@@ -65,8 +65,69 @@ export default function HomeScreen() {
             {heading}
           </Text>
           <Text style={styles.body}>{detail}</Text>
-          <Text style={styles.label}>REEL COUNTING OFF</Text>
+          <Text style={styles.label}>
+            {probe?.running ? "TEST IN PROGRESS" : "TEST OFF"}
+          </Text>
         </View>
+        {probe &&
+          (probe.running ||
+            probe.samples > 0 ||
+            probe.gaps > 0 ||
+            probe.scrolls > 0) && (
+            <>
+              <View style={styles.summary}>
+                <Text style={styles.label}>ESTIMATED VIEWS · 500 MS</Text>
+                <Text style={styles.count}>{probe.qualified}</Text>
+                <Text style={styles.body}>
+                  Experimental results. Missing Instagram signals can cause
+                  missed or extra views.
+                </Text>
+                {probe.running && (
+                  <Pressable
+                    accessibilityRole="button"
+                    disabled={busy}
+                    onPress={() => control("stop")}
+                    style={styles.primary}
+                  >
+                    <Text style={styles.primaryText}>Stop test</Text>
+                  </Pressable>
+                )}
+                {[
+                  [
+                    "Viewer entries / exits",
+                    probe.entries + " / " + probe.exits,
+                  ],
+                  ["Pager changes", probe.changes],
+                  ["Indexed events", probe.indexed],
+                  ["Repeated positions", probe.repeats],
+                  ["Pager events without index", probe.ambiguous],
+                  ["All Instagram scrolls", probe.scrolls],
+                  ["Comment panels", probe.comments],
+                  ["Instagram samples", probe.samples],
+                  ["Unreadable windows", probe.gaps],
+                ].map(([label, value]) => (
+                  <View key={label} style={styles.row}>
+                    <Text style={styles.body}>{label}</Text>
+                    <Text style={styles.value}>{value}</Text>
+                  </View>
+                ))}
+                <Text style={styles.body}>
+                  Signals seen ·{" "}
+                  {["Pager", "Viewer", "Video"]
+                    .filter((_, i) => probe.markers & (1 << i))
+                    .join(", ") || "None"}
+                </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={busy}
+                  onPress={() => control("reset")}
+                  style={styles.secondary}
+                >
+                  <Text style={styles.secondaryText}>Reset results</Text>
+                </Pressable>
+              </View>
+            </>
+          )}
         {(status === "off" || enabled) && (
           <>
             {declined && !enabled ? (
@@ -83,24 +144,47 @@ export default function HomeScreen() {
                   Accessibility access
                 </Text>
                 <Text style={styles.body}>
-                  DoomCount uses Android’s Accessibility Service to test whether
-                  the service connects on this phone. This build requests no
-                  Instagram events, cannot read screen content or perform
-                  gestures, and does not save or share activity.
+                  Android Accessibility allows DoomCount to inspect the active
+                  window. During a test, it checks whether Instagram is active
+                  and uses Instagram layout IDs, visibility and scroll positions
+                  to estimate reel views. It ignores text, messages and
+                  captions. No screenshots are taken.
                 </Text>
                 <Text style={styles.body}>
-                  Access is optional. In Android settings, choose DoomCount to
-                  turn the service on or off.
+                  Tests are optional. Totals stay in memory on this phone and
+                  are never uploaded. Turn access off in Android settings at any
+                  time.
                 </Text>
+                {status === "connected" && !probe?.running && (
+                  <>
+                    <Text style={styles.body}>
+                      Starting clears previous results. Switch to Instagram
+                      after starting. The test ends after five minutes or when
+                      you stop it.
+                    </Text>
+                    <Pressable
+                      accessibilityRole="button"
+                      disabled={busy}
+                      onPress={() => control("start")}
+                      style={styles.primary}
+                    >
+                      <Text style={styles.primaryText}>
+                        Agree and start test
+                      </Text>
+                    </Pressable>
+                  </>
+                )}
                 <Pressable
                   accessibilityRole="button"
                   style={({ pressed }) => [
-                    styles.primary,
+                    enabled ? styles.secondary : styles.primary,
                     pressed && styles.pressed,
                   ]}
                   onPress={openSettings}
                 >
-                  <Text style={styles.primaryText}>
+                  <Text
+                    style={enabled ? styles.secondaryText : styles.primaryText}
+                  >
                     {enabled ? "Manage access" : "Agree and open settings"}
                   </Text>
                 </Pressable>
@@ -130,6 +214,25 @@ const styles = StyleSheet.create({
     letterSpacing: 1.5,
     fontWeight: "800",
     fontSize: 13,
+  },
+  summary: { backgroundColor: "#fff", padding: 20, borderRadius: 26, gap: 12 },
+  count: {
+    fontWeight: "900",
+    fontSize: 60,
+    color: "#211735",
+    fontVariant: ["tabular-nums"],
+  },
+  row: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  value: {
+    fontSize: 17,
+    fontWeight: "800",
+    color: "#211735",
+    fontVariant: ["tabular-nums"],
   },
   panel: {
     backgroundColor: "#C6B4FF",

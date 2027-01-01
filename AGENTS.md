@@ -24,6 +24,7 @@
 
 - Build Android binaries only on EAS cloud. Do not run local Gradle builds, expo run:android or EAS local builds. Use Metro for phone testing and CI for production JS exports. Reuse the installed Expo development APK with Metro for JS, TypeScript and UI changes.
 - Never build an APK automatically at a step boundary or for a PR. Batch native changes where practical. Only request a new build when the existing client cannot support the required test or deliverable. Explain why and obtain explicit user approval before each build, including retries and commands such as npm run android. Approval applies only to that build.
+- The owner runs EAS builds manually. Ask each time and provide the exact command. Leave submission to the owner unless explicitly asked to run that particular build.
 - Use Expo development builds, strict TypeScript and Kotlin for Android tracking. Keep timing, persistence and detection independent of the React Native UI lifecycle. Isolate platform-specific detectors from shared counting rules.
 - Keep changes small and testable. Prefer existing project tools and dependencies. Commit the dependency lockfile. Document new setup steps, permissions and database migrations.
 - Request the minimum permissions needed. Handle denial, revocation, offline operation and process restarts. Reminders must be dismissible and never block scrolling.

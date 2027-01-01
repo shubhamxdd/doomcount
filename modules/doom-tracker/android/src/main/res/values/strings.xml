@@ -1,4 +1,4 @@
 <resources>
   <string name="doom_service_name">DoomCount</string>
-  <string name="doom_service_description">Tests whether Android can connect to DoomCount. This version does not read screen content or count reels. You can turn it off here at any time.</string>
+  <string name="doom_service_description">After you start a test, DoomCount checks Instagram interface structure and scroll positions to estimate reel views. No screenshots, captions or messages are collected. Results stay in memory. You can turn access off here.</string>
 </resources>

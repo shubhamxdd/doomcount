@@ -16,8 +16,9 @@ Work in order unless a dependency can be resolved independently. Use [AGENTS.md]
 - [x] 02a. Add a local Kotlin Expo module and verify Android autolinking.
 - [x] 02b. Add consent and connection diagnostics and verify the EAS development build.
 - [x] 02c. Test decline, grant, service status and revocation on a physical phone.
-- [ ] 03. Probe Instagram viewer entry, transitions and exits from Reels, Explore and DMs. Distinguish comments, feed and chat without recording content. Document supported signals and limitations.
-- [ ] 04. Implement and unit-test the native counter and session timer with a fake clock. Cover 999/1,000 ms, duplicates, loops, rapid skips, interruptions, five-minute gaps and midnight.
+- [x] 03a. Implement an opt-in structural probe, temporary diagnostics and synthetic 500 ms boundary tests.
+- [ ] 03b. Owner builds a compatible APK, then checks the Step 03 phone matrix. Probe Instagram viewer entry, transitions and exits from Reels, Explore and DMs. Distinguish comments, feed and chat without recording content. Document supported signals and limitations.
+- [ ] 04. Implement and unit-test the native counter and session timer with a fake clock. Cover 499/500 ms, duplicates, loops, rapid skips, interruptions, five-minute gaps and midnight.
 - [ ] 05. Persist local aggregates, sessions and coverage in SQLite. Verify offline recovery, process death, reboot and gaps without double counting.
 - [ ] 06. Test a dismissible milestone pill and fallback. Check that Instagram touches still work and declining permission leaves tracking usable.
 - [ ] 07. Run the PRD device matrix on Android 15, 16 and 17. Record accuracy, timing, battery observations and supported surfaces. Review Google Play feasibility and decide whether to proceed, narrow scope or revisit detection.
