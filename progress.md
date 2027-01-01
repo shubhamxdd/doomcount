@@ -12,6 +12,7 @@
 
 - Added the local Kotlin module and Android service. Expo autolinking resolves DoomTracker. The service requests no events, window access or gesture control. Only enabled and connected flags cross the bridge.
 - Added optional access disclosure, decline and settings flows with foreground status refresh. Simulated tests passed for denial, stale connection after revocation, waiting and connected states. Physical checks are pending.
+- [Step 02 EAS build](https://expo.dev/accounts/dedlmao40/projects/doomcount/builds/cdb37323-c82a-43bf-8972-bf8ef618a457) succeeded for native commit 853277d. Gradle recorded DoomTracker compilation and packaging. Load the UI from Metro on feat/android-tracking. GitHub Actions passed for 133d0e4 on [draft PR #2](https://github.com/shubhamxdd/doomcount/pull/2).
 
 ### Expo foundation
 
